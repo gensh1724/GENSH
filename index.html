@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <title>مطعم جنّش | Gensh Restaurant</title>
+  <meta name="description" content="مطعم جنّش - أشهى الوجبات والمشويات والكريب في مكان واحد - تزعلك الدنيا ويراضيك جنش" />
+  <meta name="theme-color" content="#ff6a00" />
+
+  <!-- خط Cairo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+  
+  <!-- أيقونات Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- شاشة الترحيب -->
+  <section id="welcome" class="welcome-screen">
+    <div class="neon-circle"></div>
+    <img src="logo.png" alt="جنّش" class="logo" />
+    <h1>أهلًا بيك في <span class="brand-neon">مطعم جنّش</span></h1>
+    <p class="welcome-sub">جنجشها وستمتع بجنجشتها</p>
+    <p class="welcome-slogan">🔥 تزعلك الدنيا ويراضيك جنش 🔥</p>
+    <button id="start-btn" class="btn-neon">
+      <span>ابدأ الطلب</span>
+      <i class="fas fa-arrow-left"></i>
+    </button>
+  </section>
+
+  <!-- التطبيق الرئيسي -->
+  <main id="app" class="app" hidden>
+    
+    <!-- Header -->
+    <header class="topbar-glass">
+      <div class="brand-box">
+        <img src="logo.png" alt="Gensh" class="mini-logo">
+        <span class="brand-text">جنّش</span>
+      </div>
+      
+      <button class="cart-toggle" id="open-cart">
+        <div class="cart-icon-wrap">
+          <i class="fas fa-shopping-bag"></i>
+          <span id="cart-badge" class="cart-badge">0</span>
+        </div>
+      </button>
+    </header>
+
+    <!-- البحث -->
+    <div class="search-container">
+      <div class="search-box">
+        <i class="fas fa-search"></i>
+        <input id="menu-search" type="search" placeholder="دور على أكلتك المفضلة..." autocomplete="off">
+      </div>
+    </div>
+
+    <!-- منيو التبويبات -->
+    <div class="tabs-wrapper">
+      <div class="tabs-container" id="category-tabs">
+        <!-- Tabs تُولد هنا بالـ JS -->
+      </div>
+    </div>
+
+    <!-- محتوى المنيو -->
+    <section class="menu-content" id="menu-content">
+      <div id="products-grid" class="products-grid">
+        <!-- المنتجات تُولد هنا -->
+      </div>
+    </section>
+
+    <!-- الفوتر النهائي - تصميم احترافي نيون -->
+<footer class="app-footer">
+  <div class="footer-content">
+    
+    <!-- السوشيال ميديا -->
+    <div class="social-icons">
+      <a href="https://www.instagram.com/8580_mahmoud" target="_blank" class="social-btn instagram">
+        <i class="fab fa-instagram"></i>
+      </a>
+      <a href="https://www.facebook.com/share/1DSypcmnpa/" target="_blank" class="social-btn facebook">
+        <i class="fab fa-facebook-f"></i>
+      </a>
+      <a href="https://www.tiktok.com/@mahmuedgenih" target="_blank" class="social-btn tiktok">
+        <i class="fab fa-tiktok"></i>
+      </a>
+      <a href="tel:01004978498" class="social-btn phone">
+        <i class="fas fa-phone"></i>
+      </a>
+    </div>
+
+    <!-- رقم التليفون -->
+    <div class="phone-number">
+      <i class="fas fa-phone-alt"></i>
+    
+    </div>
+
+    <!-- حقوق النشر + المصمم -->
+    <div class="footer-bottom">
+      <p class="copyright">جميع الحقوق محفوظة © مطعم جنّش 2026</p>
+      <p class="made-by">
+      
+       
+        </a>
+      </p>
+    </div>
+
+  </div>
+</footer>
+
+  </main>
+
+  <!-- زر السلة العائم -->
+  <button class="fab-cart" id="fab-cart">
+    <i class="fas fa-shopping-basket"></i>
+    <span id="fab-count" class="fab-count">0</span>
+    <div class="fab-pulse"></div>
+  </button>
+
+  <!-- نافذة السلة (Bottom Sheet) -->
+  <div id="cart-overlay" class="cart-overlay" hidden></div>
+  <div id="cart-sheet" class="cart-sheet" hidden>
+    <div class="cart-handle">
+      <div class="handle-bar"></div>
+    </div>
+    
+    <div class="cart-header-new">
+      <h2><i class="fas fa-shopping-bag"></i> سلة الطلب</h2>
+      <button class="close-cart" id="close-cart">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+
+    <div class="cart-body">
+      <ul id="cart-items" class="cart-items-list">
+        <!-- عناصر السلة -->
+      </ul>
+      
+      <div id="empty-cart-msg" class="empty-cart">
+        <i class="fas fa-shopping-basket"></i>
+        <p>السلة فاضية.. اختار أكلتك!</p>
+      </div>
+    </div>
+
+    <div class="cart-footer">
+      <div class="total-row">
+        <span>الإجمالي:</span>
+        <span class="total-price"><span id="total-price">0</span> ج.م</span>
+      </div>
+      <button class="btn-checkout" id="btn-checkout">
+        <span>أكمل الطلب</span>
+        <i class="fab fa-whatsapp"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- نموذج الطلب + حقل الملاحظات الجديد -->
+  <div id="order-modal" class="order-modal" hidden>
+    <div class="modal-content">
+      <h3>بيانات التوصيل</h3>
+      <form id="order-form">
+        <div class="input-group">
+          <i class="fas fa-user"></i>
+          <input type="text" id="customer-name" placeholder="الاسم" required>
+        </div>
+        
+        <div class="input-group">
+          <i class="fas fa-phone"></i>
+          <input type="tel" id="customer-phone" placeholder="رقم التليفون" required>
+        </div>
+
+        <div class="input-group">
+          <i class="fas fa-map-marker-alt"></i>
+          <select id="delivery-method">
+            <option value="pickup">استلام من المطعم</option>
+            <option value="delivery">توصيل للعنوان</option>
+          </select>
+        </div>
+
+        <div class="input-group" id="address-group" hidden>
+          <i class="fas fa-home"></i>
+          <textarea id="customer-address" rows="2" placeholder="العنوان بالتفصيل"></textarea>
+        </div>
+
+        <div class="input-group">
+          <i class="fas fa-credit-card"></i>
+          <select id="payment-method">
+            <option value="cash">كاش</option>
+            <option value="vodafone">فودافون كاش</option>
+          </select>
+        </div>
+
+        <!-- ✅ الحقل الجديد: ملاحظات اضافية -->
+        <div class="input-group">
+          <i class="fas fa-comment"></i>
+          <textarea id="customer-notes" rows="2" placeholder="ملاحظات اضافية (مثال: بدون بصل / اكثر طحينة)"></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn-cancel" id="cancel-order">إلغاء</button>
+          <button type="submit" class="btn-confirm">تأكيد الطلب</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- عنصر الطيران للسلة -->
+  <div id="fly-item" class="fly-item"></div>
+
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('service-worker.js')
+        .then(() => console.log('✅ Service Worker registered'))
+        .catch(err => console.error('SW registration failed:', err));
+    }
+  </script>
+</body>
+</html>

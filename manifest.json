@@ -1,0 +1,22 @@
+{
+  "name": "مطعم جنّش - Gensh Restaurant",
+  "short_name": "جنّش",
+  "description": "أشهى الوجبات والمشويات والكريب - طلبات أونلاين",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0a0a0a",
+  "theme_color": "#ff6a00",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "logo.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
